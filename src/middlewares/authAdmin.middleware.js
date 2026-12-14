@@ -1,6 +1,11 @@
 const jwt = require('jsonwebtoken');
 const Admin = require('../models/Admin');
-const JWT_SECRET = "Octalearn";
+
+const JWT_SECRET = process.env.JWT_SECRET;
+
+if (!JWT_SECRET) {
+  throw new Error("JWT_SECRET is not configured");
+}
 
 const authenticateAdmin = async (req, res, next) => {
     try {
