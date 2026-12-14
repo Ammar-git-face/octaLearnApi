@@ -1,7 +1,11 @@
 const User = require('../models/User')
 const bcrypt = require('bcrypt')
 const jwt = require('jsonwebtoken')
-const JWT_SECRECT = 'Octalearn'
+const JWT_SECRET = process.env.JWT_SECRET
+
+if (!JWT_SECRET) {
+    throw new Error("JWT_SECRET is not configured")
+}
 
 exports.signup = async (req, res) => {
     try {
@@ -48,7 +52,7 @@ exports.login = async (req, res) => {
                 }
                 const token = jwt.sign(
                     payload,
-                    JWT_SECRECT,
+                    JWT_SECRET,
                     { expiresIn: "7d" }
                 )
                 res.status(200).json({
