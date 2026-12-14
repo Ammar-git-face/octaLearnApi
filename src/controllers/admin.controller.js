@@ -4,7 +4,11 @@ const Announcement = require("../models/Announcement");
 const Admin = require('../models/Admin')
 const bcrypt = require('bcrypt')
 const jwt = require('jsonwebtoken')
-const JWT_SECRECT = 'Octalearn'
+const JWT_SECRET = process.env.JWT_SECRET
+
+if (!JWT_SECRET) {
+  throw new Error("JWT_SECRET is not configured")
+}
 
 exports.getDashboardStats = async (req, res) => {
   try {
@@ -152,7 +156,7 @@ exports.adminlogin = async (req, res) => {
         _id: admin._id,
         role: admin.role
       },
-      JWT_SECRECT,
+      JWT_SECRET,
       { expiresIn: "7d" }
     )
 
